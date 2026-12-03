@@ -46,7 +46,7 @@ public class BibleTestimony : MonoBehaviour
 
         TestimonyInfos = HackNSlashTable.GetAllList();
 
-        string VersionInfo = "Game Visual 6000.6.7f1";
+        string VersionInfo = "Game Visual 6000.6.12f1";
         m_LabelJustTest.text = VersionInfo;
 
         m_BibleItemTestimonies = m_UIGridTestimony.GetComponentsInChildren<BibleItemTestimony>().ToList();
@@ -218,6 +218,40 @@ public class BibleTestimony : MonoBehaviour
         for (int i = 0; i < TestimonyInfos.Count; i++)
         {
             if (TestimonyInfos[i].m_Confirm == "Phantom")
+            {
+                CollectTestimonyInfos.Add(TestimonyInfos[i]);
+            }
+        }
+
+        SpawnItem();
+    }
+
+    public void ButtonTestimonyWuchang()
+    {
+        Init();
+        InitButton();
+        CollectTestimonyInfos.Clear();
+
+        for (int i = 0; i < TestimonyInfos.Count; i++)
+        {
+            if (TestimonyInfos[i].m_Confirm == "wuchang")
+            {
+                CollectTestimonyInfos.Add(TestimonyInfos[i]);
+            }
+        }
+
+        SpawnItem();
+    }
+
+    public void ButtonCommon()
+    {
+        Init();
+        InitButton();
+        CollectTestimonyInfos.Clear();
+
+        for (int i = 0; i < TestimonyInfos.Count; i++)
+        {
+            if (TestimonyInfos[i].m_Confirm == "Confirm")
             {
                 CollectTestimonyInfos.Add(TestimonyInfos[i]);
             }
